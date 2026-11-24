@@ -90,7 +90,9 @@ server {
 
     # Membership API proxy for unified login endpoints
     location /v2/ {
-        proxy_pass ${MEMBERSHIP_UPSTREAM};
+        resolver 127.0.0.11 valid=10s ipv6=off;
+        set $membership_upstream "${MEMBERSHIP_UPSTREAM}";
+        proxy_pass $membership_upstream;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
