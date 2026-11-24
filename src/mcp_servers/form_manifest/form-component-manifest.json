@@ -1,0 +1,451 @@
+{
+  "_about": "Component manifest of the workflow form designer (C1). The one machine-readable source of the ten components, shipped with membership-workflow (classpath: workflow/form/form-component-manifest.json). A byte-identical copy sits at membership-admin-ui/src/features/workflow/model/fixtures/formComponentManifest.json; tests in both places fail when the copy, the designer's component list or the backend validation disagree with this file. manifestVersion: major.minor.patch. New component, property or member: minor. Removing or renaming a component or property, or a change of meaning: major. Text only: patch. propertyWords: the words of a user's request that name a property (simple matching, no translation).",
+  "manifestVersion": "1.0.0",
+  "components": [
+    {
+      "kind": "text",
+      "names": {
+        "zh": "单行文本",
+        "en": "Text"
+      },
+      "jsonType": "string",
+      "format": null,
+      "widget": null,
+      "settable": [
+        "label",
+        "description",
+        "help",
+        "required",
+        "span",
+        "placeholder",
+        "minLength",
+        "maxLength"
+      ],
+      "example": {
+        "fixtureCase": "all ten kinds in order",
+        "key": "text_all"
+      }
+    },
+    {
+      "kind": "textarea",
+      "names": {
+        "zh": "多行文本",
+        "en": "Long text"
+      },
+      "jsonType": "string",
+      "format": null,
+      "widget": "textarea",
+      "settable": [
+        "label",
+        "description",
+        "help",
+        "required",
+        "span",
+        "placeholder",
+        "minLength",
+        "maxLength"
+      ],
+      "example": {
+        "fixtureCase": "all ten kinds in order",
+        "key": "textarea_all"
+      }
+    },
+    {
+      "kind": "select",
+      "names": {
+        "zh": "下拉选择",
+        "en": "Dropdown"
+      },
+      "jsonType": "string",
+      "format": null,
+      "widget": "select",
+      "settable": [
+        "label",
+        "description",
+        "help",
+        "required",
+        "span",
+        "placeholder",
+        "options"
+      ],
+      "example": {
+        "fixtureCase": "all ten kinds in order",
+        "key": "select_all"
+      }
+    },
+    {
+      "kind": "radio",
+      "names": {
+        "zh": "单选",
+        "en": "Radio"
+      },
+      "jsonType": "string",
+      "format": null,
+      "widget": "radio",
+      "settable": [
+        "label",
+        "description",
+        "help",
+        "required",
+        "span",
+        "options"
+      ],
+      "example": {
+        "fixtureCase": "all ten kinds in order",
+        "key": "radio_all"
+      }
+    },
+    {
+      "kind": "date",
+      "names": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "jsonType": "string",
+      "format": "date",
+      "widget": null,
+      "settable": [
+        "label",
+        "description",
+        "help",
+        "required",
+        "span",
+        "placeholder"
+      ],
+      "example": {
+        "fixtureCase": "all ten kinds in order",
+        "key": "date_all"
+      }
+    },
+    {
+      "kind": "number",
+      "names": {
+        "zh": "数字",
+        "en": "Number"
+      },
+      "jsonType": "number",
+      "format": null,
+      "widget": null,
+      "settable": [
+        "label",
+        "description",
+        "help",
+        "required",
+        "span",
+        "placeholder",
+        "minimum",
+        "maximum"
+      ],
+      "example": {
+        "fixtureCase": "all ten kinds in order",
+        "key": "number_all"
+      }
+    },
+    {
+      "kind": "integer",
+      "names": {
+        "zh": "整数",
+        "en": "Integer"
+      },
+      "jsonType": "integer",
+      "format": null,
+      "widget": null,
+      "settable": [
+        "label",
+        "description",
+        "help",
+        "required",
+        "span",
+        "placeholder",
+        "minimum",
+        "maximum"
+      ],
+      "example": {
+        "fixtureCase": "all ten kinds in order",
+        "key": "integer_all"
+      }
+    },
+    {
+      "kind": "boolean",
+      "names": {
+        "zh": "是/否",
+        "en": "Yes/No"
+      },
+      "jsonType": "boolean",
+      "format": null,
+      "widget": null,
+      "settable": [
+        "label",
+        "description",
+        "help",
+        "required",
+        "span",
+        "asSwitch"
+      ],
+      "example": {
+        "fixtureCase": "all ten kinds in order",
+        "key": "boolean_switch"
+      }
+    },
+    {
+      "kind": "attachment",
+      "names": {
+        "zh": "附件（单个）",
+        "en": "Attachment (one)"
+      },
+      "jsonType": "object",
+      "format": "workflow-attachment",
+      "widget": null,
+      "settable": [
+        "label",
+        "description",
+        "help",
+        "required",
+        "span"
+      ],
+      "example": {
+        "fixtureCase": "all ten kinds in order",
+        "key": "attachment_one"
+      }
+    },
+    {
+      "kind": "attachments",
+      "names": {
+        "zh": "附件（多个）",
+        "en": "Attachments (several)"
+      },
+      "jsonType": "array",
+      "format": null,
+      "widget": null,
+      "settable": [
+        "label",
+        "description",
+        "help",
+        "required",
+        "span",
+        "maxItems",
+        "minItems"
+      ],
+      "example": {
+        "fixtureCase": "all ten kinds in order",
+        "key": "attachments_many"
+      }
+    }
+  ],
+  "properties": {
+    "label": {
+      "writes": "formSchema.properties.<key>.title",
+      "type": "string",
+      "note": "not empty in the designer"
+    },
+    "description": {
+      "writes": "formSchema.properties.<key>.description",
+      "type": "string"
+    },
+    "help": {
+      "writes": "uiSchema.fields.<key>.help",
+      "type": "string"
+    },
+    "required": {
+      "writes": "formSchema.required[]",
+      "type": "boolean",
+      "note": "a boolean field's required has no effect when the form is filled in (FormRenderer rules)"
+    },
+    "span": {
+      "writes": "uiSchema.fields.<key>.span",
+      "type": "integer",
+      "steps": [
+        3,
+        4,
+        6,
+        8,
+        9,
+        12
+      ],
+      "note": "12 is the whole row and is never written; absent means 12"
+    },
+    "placeholder": {
+      "writes": "uiSchema.fields.<key>.placeholder",
+      "type": "string",
+      "note": "only the kinds whose control shows it are settable by the assistant"
+    },
+    "minLength": {
+      "writes": "formSchema.properties.<key>.minLength",
+      "type": "integer",
+      "min": 0,
+      "constraint": "<= maxLength"
+    },
+    "maxLength": {
+      "writes": "formSchema.properties.<key>.maxLength",
+      "type": "integer",
+      "min": 1,
+      "max": 4000,
+      "constraint": ">= minLength"
+    },
+    "minimum": {
+      "writes": "formSchema.properties.<key>.minimum",
+      "type": "number",
+      "constraint": "<= maximum"
+    },
+    "maximum": {
+      "writes": "formSchema.properties.<key>.maximum",
+      "type": "number",
+      "constraint": ">= minimum"
+    },
+    "options": {
+      "writes": "formSchema.properties.<key>.enum and uiSchema.fields.<key>.enumNames",
+      "type": "array of {value,label?}",
+      "constraint": "at least one; values are unique strings"
+    },
+    "asSwitch": {
+      "writes": "uiSchema.fields.<key>.widget = switch",
+      "type": "boolean"
+    },
+    "maxItems": {
+      "writes": "formSchema.properties.<key>.maxItems",
+      "type": "integer",
+      "min": 1,
+      "constraint": ">= minItems"
+    },
+    "minItems": {
+      "writes": "formSchema.properties.<key>.minItems",
+      "type": "integer",
+      "min": 0,
+      "constraint": "<= maxItems"
+    }
+  },
+  "namedOnly": [
+    "kind"
+  ],
+  "neverSet": [
+    "key",
+    "defaultValue",
+    "readOnly"
+  ],
+  "group": {
+    "settable": [
+      "title",
+      "description",
+      "span"
+    ],
+    "idImmutable": true,
+    "idPattern": "^[a-z][a-z0-9_]{0,31}$",
+    "titleMax": 100,
+    "descriptionMax": 500
+  },
+  "layout": {
+    "gridColumns": 12,
+    "spanSteps": [
+      3,
+      4,
+      6,
+      8,
+      9,
+      12
+    ],
+    "groupLevels": 1,
+    "fixtureCases": "formLayoutCases.json (front end) / form/layout-cases.json (membership-workflow tests)"
+  },
+  "fieldKey": {
+    "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,39}$",
+    "alsoNoDoubleUnderscore": true
+  },
+  "propertyWords": {
+    "label": [
+      "标签",
+      "label"
+    ],
+    "description": [
+      "说明",
+      "description"
+    ],
+    "help": [
+      "帮助文字",
+      "帮助",
+      "help text",
+      "help"
+    ],
+    "required": [
+      "必填",
+      "required"
+    ],
+    "span": [
+      "宽度",
+      "width"
+    ],
+    "placeholder": [
+      "占位",
+      "placeholder"
+    ],
+    "minLength": [
+      "最短",
+      "最小长度",
+      "min length"
+    ],
+    "maxLength": [
+      "最长",
+      "最大长度",
+      "max length"
+    ],
+    "minimum": [
+      "最小值",
+      "minimum"
+    ],
+    "maximum": [
+      "最大值",
+      "maximum"
+    ],
+    "options": [
+      "选项",
+      "options"
+    ],
+    "asSwitch": [
+      "开关",
+      "switch"
+    ],
+    "maxItems": [
+      "最多",
+      "max items"
+    ],
+    "minItems": [
+      "最少",
+      "min items"
+    ],
+    "key": [
+      "字段标识",
+      "key"
+    ],
+    "kind": [
+      "类型",
+      "kind"
+    ],
+    "@remove": [
+      "删除",
+      "delete",
+      "remove"
+    ],
+    "@add": [
+      "新增",
+      "添加",
+      "add"
+    ],
+    "@move": [
+      "移动",
+      "移到",
+      "move"
+    ]
+  },
+  "negationWords": [
+    "不要修改",
+    "不要改",
+    "不要动",
+    "不改",
+    "不动",
+    "别改",
+    "别动",
+    "don't change",
+    "do not change",
+    "don't modify",
+    "do not modify"
+  ]
+}

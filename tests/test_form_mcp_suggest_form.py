@@ -96,7 +96,9 @@ def test_the_tool_is_discoverable_takes_fields_and_has_no_model_parameter():
     assert not {"model", "llm", "provider", "prompt", "requirement"} & set(props)
     item = props["fields"]["items"]
     assert item["additionalProperties"] is False and set(item["properties"]) == set(FORM_MCP.SUPPORTED_FIELD_PROPERTIES)
-    assert sorted(t["name"] for t in registry.get_mcp_info("form_mcp")["tools"]) == ["find_forms", "suggest_form"]
+    # C2 adds the read-only form_component_<kind> tools (tests/test_form_mcp_components.py); these two are unchanged
+    listed = sorted(t["name"] for t in registry.get_mcp_info("form_mcp")["tools"])
+    assert [n for n in listed if not n.startswith("form_component_")] == ["find_forms", "suggest_form"]
 
 
 def test_the_server_has_no_model_seam():

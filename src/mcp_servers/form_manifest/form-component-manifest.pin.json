@@ -1,0 +1,10 @@
+{
+  "manifestVersion": "1.0.0",
+  "sha256": "7ea840eea4d244478a4f59a43cbb3c041b190b33d0ed6b450831bd2c97d2de9a",
+  "source": {
+    "repository": "membership",
+    "commit": "f2cb409d73e45119bb0677c654cc24dd195ec067",
+    "path": "membership-workflow/src/main/resources/workflow/form/form-component-manifest.json"
+  },
+  "note": "form-component-manifest.json is a byte-for-byte copy of the file Membership ships. Do not edit it here: run scripts/sync_form_component_manifest.py against a Membership checkout, which rewrites both files."
+}
