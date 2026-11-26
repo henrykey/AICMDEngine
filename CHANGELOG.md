@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.2.11 - 2026-11-27
+
+### Added
+
+- MCP Router 新增 `document-export.convert_markdown`，将 Markdown 转为 DOCX 或 PDF，并通过 MCP JSON text 返回文件名、MIME 类型和 Base64 内容。Membership 负责业务权限、版本及下载界面。
+- 普通和国内 Router 镜像定义加入 LibreOffice Writer、Noto CJK 字体；转换具备输入输出大小、进程并发和转换器执行时间限制，以及独立临时目录和配置。
+
+### Fixed
+
+- Plan2 普通和国内镜像定义使用 Docker DNS 动态解析 Membership 上游地址，避免容器地址变化后继续使用旧地址。
+
+### Verification and limitations
+
+- 合并后相关测试 111 项通过、1 项跳过；Linux ARM64 精简测试镜像验证了 DOCX 编辑往返、可搜索 PDF、样本首页及末页中文显示和模拟超时清理。
+- 完整 Router 镜像构建未完成；默认 Python 3.11 镜像、国内镜像、目标环境部署及 Membership 端到端下载尚未验收。见 [发布说明](RELEASE_NOTES_v1.2.11.md)。
+
 ## v1.2.10 - 2026-11-26
 
 ### Added

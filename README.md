@@ -2,11 +2,11 @@
 
 **AICMDEngine** (AI Code Management Development Engine) 是一个智能中间件，将自然语言目标转化为可执行的计划。它通过整合 AI 能力和多租户组织管理，提供端到端的任务规划、命令执行和结果反馈系统。
 
-## 最新版本：v1.2.10
+## 最新版本：v1.2.11
 
-> **v1.2.10**（2026-11-26）：Form MCP 增加按 Membership 组件清单 `1.0.0` 查询组件的只读工具，服务版本 `2.4.0`，配套 Membership Workflow `v2.4-R0.4.9-W002`。见 [发布说明](RELEASE_NOTES_v1.2.10.md)。以下为 v1.2.9 的说明。
+> **v1.2.11**（2026-11-27）：MCP Router 新增 Markdown 转 DOCX/PDF 工具，Plan2 更新 Membership 上游 DNS 解析。验证范围和部署限制见 [发布说明](RELEASE_NOTES_v1.2.11.md)。
 
-本版合并 v1.2.8 的 Workflow 目录查询、表单查找与建议能力，以及本地 PDF2MD 模型限流处理和公式语义映射失败诊断。此次发布仅完成合并与静态核对，未重跑测试、构建或部署。变更和验证范围见 [发布说明](RELEASE_NOTES_v1.2.9.md) 与 [Changelog](CHANGELOG.md)。
+历史版本及验证范围见 [Changelog](CHANGELOG.md)。
 
 ## 📋 项目概述
 
