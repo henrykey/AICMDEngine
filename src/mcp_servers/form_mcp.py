@@ -25,6 +25,7 @@ from src.core.config import settings
 from src.mcp.base_server import BaseMCPServer
 from src.mcp.result import ToolResult
 from src.mcp.tool import Tool
+from src.mcp_servers.form_components import LOCALES, ComponentManifest, ManifestError, load_manifest
 from src.services.llm_client import llm_client
 from src.mcp_servers.llm_integration import (
     get_llm_client,
@@ -474,12 +475,13 @@ class FORM_MCP(BaseMCPServer):
     MAX_RESULTS = 20
 
     def __init__(self, membership_base_url: Optional[str] = None):
-        super().__init__(name="form_mcp", version="2.3.0")
+        super().__init__(name="form_mcp", version="2.4.0")
         from src.services.http_client import HTTPClient
         self.membership_base_url = membership_base_url or settings.membership_service_url
         self.http_client = HTTPClient(base_url=self.membership_base_url, membership_url=self.membership_base_url)
-        self.description = "Read-only access to the caller's tenant forms in Membership"
+        self.description = "Read-only access to the caller's tenant forms in Membership, and to the form designer's component manifest"
         self._register_tools()
+        self._register_component_tools()
 
     def _register_tools(self) -> None:
         self.register_tool(Tool(
@@ -539,6 +541,67 @@ class FORM_MCP(BaseMCPServer):
             },
             handler=self.suggest_form,
         ))
+
+    # ------------------------------------------------------------------ form_component_<kind>
+    #
+    # One read-only tool for each component of the manifest Membership ships (see form_components.py). The manifest is the only source:
+    # the tool names, their number and their answers all come from it. No model, no Membership call, nothing is written. The Router
+    # authenticates every call before it gets here; these tools read no tenant data, so they use neither the token nor the tenant.
+
+    COMPONENT_TOOL_PREFIX = "form_component_"
+
+    #: Where the manifest copy is; None is the one in the image. Only tests set it.
+    MANIFEST_DIRECTORY: Optional[Any] = None
+
+    def _register_component_tools(self) -> None:
+        self.component_manifest: Optional[ComponentManifest] = None
+        self.component_manifest_error: Optional[str] = None
+        try:
+            manifest = load_manifest(self.MANIFEST_DIRECTORY)
+        except ManifestError as e:
+            # The other tools keep working; the component tools are simply not offered. The code is what an operator looks for.
+            self.component_manifest_error = e.code
+            logger.error("Form component tools are not offered: %s (%s)", e.code, e)
+            return
+        self.component_manifest = manifest
+        for kind, entry in manifest.components.items():
+            names = entry.get("names") if isinstance(entry.get("names"), dict) else {}
+            zh = names.get("zh", kind)
+            en = names.get("en", kind)
+            self.register_tool(Tool(
+                name=self.COMPONENT_TOOL_PREFIX + kind,
+                description=f"What the form designer's {en} component ({kind}) is saved as and which properties may be set on it, from manifest {manifest.version}",
+                semantic_description=f"查询表单设计器的「{zh}」组件（{kind}）：保存成什么类型和格式、助手可以设置哪些属性。来自 Membership 随版本发布的组件清单，只读。",
+                use_cases=[f"设计表单前确认{zh}组件可以设置哪些属性"],
+                natural_language_examples=[f"{zh}组件有哪些可设置的属性？", f"what can be set on the {en} component?"],
+                output_description="JSON：manifestVersion（清单版本）、component（清单里该组件的条目：kind、names、jsonType、format、widget、settable、example）。带 locale 时 names 只含该语言。",
+                tags=["form", "component", "read_only"],
+                input_schema={
+                    "type": "object",
+                    "properties": {
+                        "locale": {"type": "string", "enum": list(LOCALES),
+                                   "description": "Optional language of the component name: zh or en. Omit to get both."},
+                    },
+                },
+                handler=self._component_handler(kind),
+            ))
+
+    def _component_handler(self, kind: str):
+        async def handler(locale: Any = None) -> ToolResult:
+            return self.component(kind, locale)
+        return handler
+
+    def component(self, kind: str, locale: Any = None) -> ToolResult:
+        manifest = self.component_manifest
+        if manifest is None or kind not in manifest.components:
+            return ToolResult.error("The component manifest is not available", error_code="MANIFEST_UNAVAILABLE")
+        if locale is not None and (not isinstance(locale, str) or locale not in LOCALES):
+            return ToolResult.error(f"locale must be one of {', '.join(LOCALES)}", error_code="INVALID_PARAMS")
+        entry = json.loads(json.dumps(manifest.components[kind]))
+        if locale is not None and isinstance(entry.get("names"), dict):
+            entry["names"] = {locale: entry["names"].get(locale)}
+        payload = {"manifestVersion": manifest.version, "component": entry}
+        return ToolResult.success(content=json.dumps(payload, ensure_ascii=False, separators=(",", ":")), data=payload)
 
     @staticmethod
     def _identity(auth_token: Any, tenant_id: Any):
