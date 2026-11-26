@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.2.10 - 2026-11-26
+
+### Added
+
+- Form MCP 新增只读工具 `form_component_<kind>`，按随镜像发布的 Membership 组件清单 `1.0.0`（固定到 Membership `f2cb409d`）逐组件返回保存类型、格式和可设置属性；可选 `locale`。附清单同步脚本和 pin 文件。
+- 十个组件工具的测试（`fb8307a`）和离线注册检查脚本（`c443973`）。
+- 同步脚本普通替换失败时恢复原文件；进程在两次替换之间异常中止时可能需要重跑同步。
+- 版本区分：Git `v1.2.10`、Form MCP 服务 `2.4.0`、组件清单 `1.0.0`；配套 Membership Workflow `v2.4-R0.4.9-W002`。
+
+### Changed
+
+- Form MCP 服务版本 `2.3.0` → `2.4.0`。`find_forms`、`suggest_form` 不变。
+
+### Verification and limitations
+
+- Membership 表单助手在开发环境的真实浏览器验收（D7）中经 Router 调用了 10 次组件工具，`components.status=USED`。本发布未重新运行测试、构建或部署。
+- See [Release Notes — v1.2.10](RELEASE_NOTES_v1.2.10.md).
+
 ## v1.2.9 - 2026-11-19
 
 ### Merged
