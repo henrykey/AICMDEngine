@@ -246,6 +246,8 @@ async def _log_tool_execution(
         params = request_message.get("params", {})
         tool_name = params.get("name", "")
         arguments = params.get("arguments", {})
+        if tool_name == "document-export.convert_markdown":
+            arguments = {}
 
         result = response_message.get("result", {})
         is_error = bool(response_message.get("error")) or result.get("isError", False)

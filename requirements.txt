@@ -14,3 +14,4 @@ pytest-asyncio>=0.21.0
 pytest-cov>=4.1.0
 httpx>=0.25.0
 aiohttp
+markdown-it-py>=3.0,<5

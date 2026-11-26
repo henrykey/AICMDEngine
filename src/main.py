@@ -16,6 +16,7 @@ from src.mcp_servers.kb_mcp import KBMCP
 from src.mcp_servers.bpmn_mcp import BPMN_MCP
 from src.mcp_servers.form_mcp import FORM_MCP
 from src.mcp_servers.model_capabilities_mcp import ModelCapabilitiesMCPServer
+from src.mcp_servers.document_export_mcp import DocumentExportMCPServer
 from src.services.command_retriever import CommandRetriever
 from src.services.direct_mcp_executor import DirectMCPExecutor
 from src.services.docintel_client import DocIntelClient
@@ -111,6 +112,7 @@ async def startup_db_client():
         mcp_registry.register_mcp(kb_mcp)
         mcp_registry.register_mcp(bpmn_mcp)
         mcp_registry.register_mcp(form_mcp)
+        mcp_registry.register_mcp(DocumentExportMCPServer())
         from src.llm.thinking_capability_store import ThinkingCapabilityStore
         from src.llm.thinking_probe_client import ThinkingProbeClient, ThinkingSourceExtractor
         from src.llm.runtime_thinking import RuntimeThinkingService
